@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Yazılım Mühendisliği Bölümü - Samsun Üniversitesi</title>
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.samsun.edu.tr/assets/icons-free/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+
+    <style>
+        :root {
+            --color-primary: #080C26;
+            --color-secondary: #0A3873;
+            --color-accent: #072e6d;
+            --color-beige: #d5bd75;
+            --color-orange: #F25041;
+        }
+
+        body { margin: 0; font-family: 'Open Sans', sans-serif; background-color: #f1f1f1; color: var(--color-primary); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+        /* Üst Bar Tasarımı */
+        .sub-nav { background-color: var(--color-beige); color: white; padding: 8px 0; font-size: 13px; }
+        .sub-nav a { color: white; text-decoration: none; margin-right: 15px; transition: 0.3s; }
+        .sub-nav a:hover { opacity: 0.7; }
+
+        /* Header ve Logo Alanı */
+        header { background: white; padding: 20px 0; border-bottom: 4px solid var(--color-primary); }
+        .logo-box { display: flex; align-items: center; gap: 15px; text-decoration: none; color: inherit; }
+        .logo-text span { display: block; font-weight: 700; font-size: 20px; color: var(--color-primary); }
+
+        /* Navigasyon Menüsü */
+        .main-menu { list-style: none; display: flex; gap: 15px; margin: 0; padding: 0; }
+        .main-menu li { position: relative; }
+        .main-menu > li > a { text-decoration: none; color: var(--color-primary); font-weight: 600; padding: 10px; display: block; transition: 0.3s; }
+        .main-menu > li > a:hover { color: var(--color-accent); transform: scale(1.05); }
+
+        /* Alt menüleri sola açan stil */
+        .has-submenu {
+            position: relative;
+        }
+
+        /* Üçüncü ve dördüncü seviye menüler için */
+        .submenu-left {
+            display: none;
+            position: absolute;
+            top: 0;
+            right: 100%; /* Menüyü sola yaslar (Sağdan dışarı doğru) */
+            background: white;
+            min-width: 230px;
+            box-shadow: -8px 8px 16px rgba(0,0,0,0.1); /* Gölgeyi sola verdik */
+            z-index: 1001;
+            border-right: 1px solid #eee;
+            margin-right: 2px; /* Ana menüyle arasında küçük boşluk */
+        }
+
+        /* Üzerine gelince göster */
+        .has-submenu:hover > .submenu-left {
+            display: block;
+        }
+
+        /* Hover fark etme efekti (Sola kayma) */
+        .submenu-left a {
+            display: block;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            text-align: right; /* Metni sağa yasladık ki ok ikonuyla uyumlu olsun */
+        }
+
+        .submenu-left a:hover {
+            background-color: #f8f8f8;
+            color: var(--color-accent) !important;
+            padding-right: 25px; /* Sola kayma (sağdan padding ekleyerek sola itme) */
+        }
+
+        /* Ok ikonlarının yönü ve rengi */
+        .fa-chevron-left {
+            color: #ccc;
+            transition: 0.3s;
+        }
+
+        .has-submenu:hover > a > .fa-chevron-left {
+            color: var(--color-orange);
+        }
+
+        .dropdown {
+            display: none; position: absolute; top: 100%; left: 0; background: white;
+            min-width: 240px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); z-index: 1000; border-top: 3px solid var(--color-orange);
+        }
+        .main-menu li:hover .dropdown { display: block; }
+        .dropdown a { display: block; padding: 12px 15px; border-bottom: 1px solid #eee; font-size: 14px; text-decoration: none; color: #333; transition: 0.3s; }
+        .dropdown a:hover { background: #f8f8f8; color: var(--color-accent); padding-left: 20px; }
+
+        /* Banner Alanı */
+        .custom-banner {
+            width: 100%;
+            background-color: #080C26;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .custom-banner img {
+            max-width: 110%;
+            height: auto;
+            display: block;
+        }
+
+        /* Hızlı Link Kartları */
+        .quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: -35px; position: relative; z-index: 10; }
+        .link-card {
+            background: rgb(232, 213, 144); padding: 20px 10px; border-radius: 8px; text-align: center;
+            text-decoration: none; color: var(--color-primary); box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s;
+        }
+        .link-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-bottom: 4px solid var(--color-orange); }
+        .link-card i { font-size: 26px; color: var(--color-accent); margin-bottom: 10px; display: block; }
+
+        /* Widgetlar (Duyuru & Haber) */
+        .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 50px 0; }
+        .widget-card { background: white; padding: 20px; border-radius: 8px; border-top: 4px solid var(--color-primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.3s; }
+        .widget-card:hover { box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .widget-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; margin-bottom: 15px; padding-bottom: 10px; }
+        .widget-header h2 { margin: 0; font-size: 18px; }
+
+        /* Haber ve Duyuru Listesi Stilleri */
+        .item-list { list-style: none; padding: 0; margin: 0; }
+        .news-item { display: flex; gap: 15px; margin-bottom: 15px; align-items: flex-start; transition: 0.3s; padding: 5px; border-radius: 5px; text-decoration: none; color: inherit; }
+        .news-item:hover { background-color: #f9f9f9; }
+        .news-item img { width: 100px; height: 70px; border-radius: 4px; object-fit: cover; }
+        .news-info b { display: block; font-size: 12px; color: var(--color-orange); margin-bottom: 4px; }
+        .news-info p { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
+
+        /* Footer */
+        footer { background: var(--color-beige); color: white; padding: 50px 0; text-align: center; }
+        .footer-social a { color: white; font-size: 22px; margin: 0 10px; transition: 0.3s; }
+        .footer-social a:hover { color: var(--color-accent); transform: translateY(-5px); display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <div class="sub-nav">
+        <div class="container flex-between">
+            <div class="top-left">
+                <a href="https://samsun.edu.tr/"><i class="fa-solid fa-house"></i> Samsun Üniversitesi</a>
+                <a href="https://ebys.samsun.edu.tr/"><i class="fa-solid fa-user-tie"></i> EBYS</a>
+                <a href="https://uzem.samsun.edu.tr/"><i class="fa-solid fa-globe"></i> UZEM</a>
+            </div>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/samsun.univ" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://x.com/samsun_univ" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/samsun.univ/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container flex-between">
+            <a href="index.html" class="logo-box">
+                 <img src="screenshot-112.jpg" height="65">
+                <div class="logo-text"><span>YAZILIM MÜHENDİSLİĞİ BÖLÜMÜ</span></div>
+            </a>
+            <nav>
+    <ul class="main-menu">
+        <li class="has-submenu">
+            <a href="#">Bölüm Hakkında <i class="fa fa-chevron-down"></i></a>
+            <ul class="dropdown">
+                <li><a href="tanitim.html">Tanıtım</a></li>
+                <li><a href="https://yazilimmuhendisligi.samsun.edu.tr/wp-content/uploads/sites/62/2025/12/Yazilim-Muhendisligi-Tanitim-Sunumu-2025-v1.pdf" target="_blank">Tanıtım Sunumu (PDF)</a></li>
+                <li><a href="amaclar-hedefler.html">Amaçlar ve Hedefler</a></li>
+                <li><a href="vizyon-misyon.html">Vizyon, Misyon</a></li>
+                <li><a href="yonetim.html">Yönetim</a></li>
+                <li><a href="anabilim-dali.html">Anabilim Dalları</a></li>
+                <li><a href="kurul-komisyonlari.html">Kurul ve Komisyonları</a></li>
+                <li><a href="https://yokatlas.yok.gov.tr/lisans.php?y=112771232" target="_blank">YÖK Atlas</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#">Personel <i class="fa fa-chevron-down"></i></a>
+            <div class="dropdown">
+                <a href="akademik-personel.html">Akademik Personel</a>
+                <a href="https://profil.samsun.edu.tr/Administrative/About/selda.karga">İdari Personel</a>
+            </div>
+        </li>
+
+        <li class="has-submenu">
+            <a href="#">Eğitim <i class="fa fa-chevron-down"></i></a>
+            <ul class="dropdown">
+                <li class="has-submenu">
+                    <a href="#"><i class="fa fa-chevron-left" style="float:left; font-size:10px; margin-top:5px; margin-right:10px;"></i> Lisans</a>
+                    <ul class="submenu-left">
+                        <li class="has-submenu">
+                            <a href="#"><i class="fa fa-chevron-left" style="float:left; font-size:10px; margin-top:5px; margin-right:10px;"></i> Müfredat</a>
+                            <ul class="submenu-left">
+                                <li><a href="https://yazilimmuhendisligi.samsun.edu.tr/wp-content/uploads/sites/62/2025/05/2023-Mufredat.pdf">Müfredat 2023</a></li>
+                                <li><a href="https://yazilimmuhendisligi.samsun.edu.tr/wp-content/uploads/sites/62/2025/05/2021-Mufredat.pdf">Müfredat 2021</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="https://obs.samsun.edu.tr/oibs/bologna/">Ders Bilgi Paketi</a></li>
+                        <li><a href="#">Program Çıktıları</a></li>
+                        <li><a href="#">Akademik Takvim</a></li>
+                        <li><a href="ders-programi.html">Ders Programı</a></li>
+                        <li><a href="#">Sınav Programı</a></li>
+                        <li class="has-submenu">
+                            <a href="#"><i class="fa fa-chevron-left" style="float:left; font-size:10px; margin-top:5px; margin-right:10px;"></i> Staj</a>
+                            <ul class="submenu-left">
+                                <li><a href="#">Staj için SSS</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">İşletmede Mesleki Eğitim</a></li>
+                        <li><a href="#">Bitirme Projesi</a></li>
+                    </ul>
+                </li>
+                <li><a href="https://lisansustuegitim.samsun.edu.tr/">Lisansüstü</a></li>
+                <li class="has-submenu">
+                    <a href="#"><i class="fa fa-chevron-left" style="float:left; font-size:10px; margin-top:5px; margin-right:10px;"></i> Araştırma</a>
+                    <ul class="submenu-left">
+                        <li><a href="akademik-projeler.html">Akademik Projeler</a></li>
+                        <li><a href="#">Öğrenci Projeleri</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li><a href="https://yazilimmuhendisligi.samsun.edu.tr/k/haberler/">Haberler</a></li>
+    </ul>
+</nav>
+        </div>
+    </header>
+
+    <div class="custom-banner">
+        <img src="Ekran görüntüsü 2026-04-14 221755.png" alt="Yazılım Mühendisliği Yenilikçi Çözümler Merkezi">
+    </div>
+
+    <div class="container">
+        <div class="quick-links">
+            <a href="https://sanal.samsun.edu.tr/" class="link-card"><i class="fa-solid fa-vr-cardboard"></i> Sanal Tur</a>
+            <a href="https://ebys.samsun.edu.tr/" class="link-card"><i class="fa-solid fa-user-tie"></i> EBYS</a>
+            <a href="https://obs.samsun.edu.tr/" class="link-card"><i class="fa-solid fa-user-graduate"></i> OBS</a>
+            <a href="http://eposta.samsun.edu.tr/" class="link-card"><i class="fa-solid fa-envelope"></i> E-Posta</a>
+            <a href="https://kalite.samsun.edu.tr/" class="link-card"><i class="fa-solid fa-medal"></i> Kalite</a>
+            <a href="https://kutuphane.samsun.edu.tr/" class="link-card"><i class="fa-solid fa-book"></i> Kütüphane</a>
+        </div>
+
+        <div class="content-grid">
+            <div class="widget-card">
+                <div class="widget-header">
+                    <h2><i class="fa-solid fa-bullhorn" style="color:var(--color-orange)"></i> Duyurular</h2>
+                    <a href="https://yazilimmuhendisligi.samsun.edu.tr/k/duyurular/" style="font-size:12px; color:var(--color-accent); text-decoration:none;">Tümünü Gör</a>
+                </div>
+                <div class="item-list">
+                    <a href="#" class="news-item">
+                        <div class="news-info">
+                            <b>04 NİSAN 2026</b>
+                            <p>2025-2026 Eğitim Öğretim Yılı Bahar Dönemi Yüksek Lisans Ara Sınav Takvimi</p>
+                        </div>
+                    </a>
+                    <a href="#" class="news-item">
+                        <div class="news-info">
+                            <b>15 MART 2026</b>
+                            <p>[GÜNCELLENDİ] 2025-2026 Eğitim Öğretim Yılı Bahar Dönemi Ara Sınav Takvimi</p>
+                        </div>
+                    </a>
+                    <a href="#" class="news-item">
+                        <div class="news-info">
+                            <b>06 ŞUBAT 2026</b>
+                            <p>2025-2026 Eğitim Öğretim Yılı Bahar Dönemi Lisans Ders Programı</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="widget-card">
+                <div class="widget-header">
+                    <h2><i class="fa-solid fa-newspaper" style="color:var(--color-accent)"></i> Haberler</h2>
+                    <a href="https://yazilimmuhendisligi.samsun.edu.tr/k/haberler/" style="font-size:12px; color:var(--color-accent); text-decoration:none;">Tümünü Gör</a>
+                </div>
+                <div class="item-list">
+                    <a href="#" class="news-item">
+                        <img src="zafer hoca.png" alt="Haber">
+                        <div class="news-info">
+                            <b>26 MART 2026</b>
+                            <p>Profesörlük Tebriği: Prof. Dr. Zafer CÖMERT</p>
+                        </div>
+                    </a>
+                    <a href="#" class="news-item">
+                        <img src="ferhat hoca.png" alt="Haber">
+                        <div class="news-info">
+                            <b>10 ŞUBAT 2026</b>
+                            <p>Öğretim Elemanımız Arş. Gör. Ferhat Arat’tan TÜBİTAK Proje Başarısı</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-social">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <p style="margin-top:20px;">Samsun Üniversitesi Yazılım Mühendisliği Bölümü | +90 (362) 313 0055</p>
+            <p>© 2026 Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
